@@ -6,7 +6,7 @@ CSC 642: Human-Computer Interaction, San Francisco State University, Fall 2026, 
 
 ## Team
 
-- Justin Pailano (project coordinator, Phases 3–5)
+- Justin Pailano
 - Nandha Sankar
 - Bryan Bernardo
 - Maaruf Shaikh
