@@ -18,10 +18,3 @@ CSC 642: Human-Computer Interaction, San Francisco State University, Fall 2026, 
 ## Getting started
 
 The tech stack has not been chosen yet. Setup instructions will be added here once it is.
-
-## Working together
-
-1. Clone the repo: `git clone https://github.com/Justin-Khyle/csc642-subscriptions-opps.git`
-2. Create a branch for your work: `git checkout -b your-name/feature-name`
-3. Commit and push your branch, then open a pull request into `main`.
-4. Ask a teammate to review it before merging.
