@@ -22,7 +22,13 @@ export function reducer(list: Subscription[], action: Action): Subscription[] {
     case 'setStatus':
       // Move a stale date forward under the OLD status first, so resuming a paused
       // plan never invents charges for the time it was paused.
-      return change(action.id, (s) => ({ ...rollForward(s, action.today), status: action.status }));
+      return change(action.id, (s) => {
+        const rolled = rollForward(s, action.today);
+        const stopping = action.status === 'paused' || action.status === 'cancelled';
+        // An unchanged date means the trial end has not passed, so it is still a trial.
+        const status = action.status === 'active' && s.wasTrial && rolled.nextRenewal === s.nextRenewal ? 'trial' : action.status;
+        return { ...rolled, status, wasTrial: stopping ? s.status === 'trial' || s.wasTrial : undefined };
+      });
     case 'patch':
       return change(action.id, (s) => ({ ...s, ...action.changes }));
     case 'replace':

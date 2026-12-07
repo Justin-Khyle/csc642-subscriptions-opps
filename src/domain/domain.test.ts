@@ -37,6 +37,16 @@ describe('status changes', () => {
     const undone = reducer(cancelled, { type: 'setStatus', id: 'netflix', status: 'active', today: TODAY });
     expect(totals(undone).monthlyCents).toBe(8044);
   });
+  it('resumes a paused trial as a trial, unless the trial ended while paused', () => {
+    const list = [{ ...netflix(), status: 'trial' as const, nextRenewal: '2026-11-10' }];
+    const paused = reducer(list, { type: 'setStatus', id: 'netflix', status: 'paused', today: TODAY });
+    expect(reducer(paused, { type: 'setStatus', id: 'netflix', status: 'active', today: TODAY })[0].status).toBe('trial');
+    expect(reducer(paused, { type: 'setStatus', id: 'netflix', status: 'active', today: '2026-11-20' })[0].status).toBe('active');
+  });
+  it('lists a trial ending this week as due', () => {
+    const list = [{ ...netflix(), status: 'trial' as const, nextRenewal: '2026-11-05' }];
+    expect(dueWithin(list, TODAY, 7).map((s) => s.id)).toEqual(['netflix']);
+  });
 });
 
 describe('rollForward', () => {

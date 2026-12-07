@@ -21,6 +21,8 @@ export interface Subscription {
   reminderDays: number;
   notes: string;
   history: Charge[]; // oldest first
+  /** Set while a trial is paused or cancelled, so restoring it before the trial ends keeps it a trial. */
+  wasTrial?: boolean;
 }
 
 /** What the add/edit form holds: raw strings, validated before they become a Subscription. */

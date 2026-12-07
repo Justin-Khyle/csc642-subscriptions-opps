@@ -14,6 +14,7 @@ function isSubscription(v: unknown): v is Subscription {
     (s.cycle === 'monthly' || s.cycle === 'yearly') &&
     STATUSES.includes(s.status as string) &&
     typeof s.reminderOn === 'boolean' &&
+    (s.wasTrial === undefined || typeof s.wasTrial === 'boolean') &&
     isDate(s.nextRenewal) &&
     Array.isArray(s.history) &&
     s.history.every((c) => isDate(c?.date) && Number.isFinite(c?.amountCents))
