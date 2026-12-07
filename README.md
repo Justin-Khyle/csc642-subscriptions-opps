@@ -90,8 +90,6 @@ Use **Reset sample** (under "Demo data" in the sidebar, or at the top on small s
 - Sample data only, saved in one browser, with no accounts or server
 - Reminders appear only inside the app, with no email or push notifications
 - The app does not cancel or charge anything with providers
-- A free trial ending soon is not listed in the Dashboard's next 7 days
-- Pausing a free trial and resuming it brings it back as a paid plan
 
 ## Credits
 

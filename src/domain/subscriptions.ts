@@ -19,12 +19,12 @@ export function totals(list: Subscription[]) {
   return { monthlyCents: Math.round(yearly / 12), yearlyCents: yearly, activeCount: billing.length };
 }
 
-/** Active renewals from today through the next `days - 1` days, soonest first. */
+/** Active renewals and trial endings from today through the next `days - 1` days, soonest first. */
 export function dueWithin(list: Subscription[], today: string, days: number) {
   return list
     .filter((s) => {
       const wait = daysBetween(today, s.nextRenewal);
-      return isBilling(s) && wait >= 0 && wait < days;
+      return hasUpcomingDate(s) && wait >= 0 && wait < days;
     })
     .sort((a, b) => a.nextRenewal.localeCompare(b.nextRenewal));
 }
@@ -118,5 +118,6 @@ export function fromDraft(d: Draft, id: string, existing?: Subscription): Subscr
     reminderDays: d.reminderDays,
     notes: d.notes.trim(),
     history: existing?.history ?? [],
+    wasTrial: existing?.wasTrial,
   };
 }
