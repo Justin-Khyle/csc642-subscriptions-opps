@@ -41,8 +41,8 @@ export function Layout({ children }: { children: ReactNode }) {
           <button type="button" className="link" onClick={() => restart(false)}>Start empty</button>
         </div>
         <div className="profile">
-          <span className="avatar" aria-hidden="true">NS</span>
-          <span><strong>Nandha</strong><br /><span className="muted">Personal workspace</span></span>
+          <span className="avatar" aria-hidden="true">642</span>
+          <span><strong>642Student</strong><br /><span className="muted">Personal workspace</span></span>
         </div>
       </aside>
       <main>
